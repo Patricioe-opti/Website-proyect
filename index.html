@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpanishCards - Aprende espanol con tarjetas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+
+    <!-- Pantalla 1: Inicio -->
+    <section id="screen-home" class="screen active">
+      <header class="hero">
+        <h1>SpanishCards</h1>
+        <p class="tagline">Aprende espanol, una tarjeta a la vez</p>
+      </header>
+
+      <div class="stats-box">
+        <div class="stat">
+          <span class="stat-number" id="stat-total">0</span>
+          <span class="stat-label">Tarjetas practicadas</span>
+        </div>
+        <div class="stat">
+          <span class="stat-number" id="stat-accuracy">0%</span>
+          <span class="stat-label">Aciertos</span>
+        </div>
+      </div>
+
+      <h2 class="section-title">Elige una categoria</h2>
+      <div id="categories" class="categories-grid">
+        <!-- Las categorias se inyectan desde script.js -->
+      </div>
+    </section>
+
+    <!-- Pantalla 2: Practica -->
+    <section id="screen-practice" class="screen">
+      <div class="practice-header">
+        <button id="btn-exit" class="btn-text" aria-label="Volver al inicio">← Salir</button>
+        <span id="progress-text" class="progress-text">Tarjeta 1 de 10</span>
+      </div>
+
+      <div class="card-container">
+        <div id="flashcard" class="flashcard" role="button" tabindex="0" aria-label="Voltear tarjeta">
+          <div class="card-face card-front">
+            <span class="card-hint">Ingles</span>
+            <span id="card-english" class="card-word"></span>
+            <span class="card-tap">Toca para voltear</span>
+          </div>
+          <div class="card-face card-back">
+            <span class="card-hint">Espanol</span>
+            <span id="card-spanish" class="card-word"></span>
+          </div>
+        </div>
+      </div>
+
+      <div id="answer-buttons" class="answer-buttons hidden">
+        <button id="btn-wrong" class="btn btn-wrong">No la sabia</button>
+        <button id="btn-right" class="btn btn-right">La sabia</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: Resumen -->
+    <section id="screen-summary" class="screen">
+      <div class="summary">
+        <div id="summary-emoji" class="summary-emoji">🎉</div>
+        <h2 id="summary-title">Sesion completada</h2>
+        <p id="summary-message" class="summary-message"></p>
+
+        <div class="summary-stats">
+          <div class="summary-stat">
+            <span class="summary-number" id="summary-right">0</span>
+            <span class="summary-label">Acertadas</span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-number" id="summary-wrong">0</span>
+            <span class="summary-label">Falladas</span>
+          </div>
+          <div class="summary-stat">
+            <span class="summary-number" id="summary-percent">0%</span>
+            <span class="summary-label">Aciertos</span>
+          </div>
+        </div>
+
+        <button id="btn-home" class="btn btn-primary">Volver al inicio</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Hecho para aprender · SpanishCards</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
